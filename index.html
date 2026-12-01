@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QRIS Statis ke Dinamis</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>QRIS Statis → Dinamis</h1>
+      <p class="subtitle">Upload foto QRIS statis, masukkan nominal, dan dapatkan QR yang langsung menampilkan jumlah bayar saat di-scan.</p>
+    </header>
+
+    <section class="card">
+      <h2><span class="step">1</span> Upload foto QRIS</h2>
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <img id="preview" alt="Pratinjau QR" hidden>
+        <p>Klik atau tarik foto QRIS ke sini</p>
+      </div>
+      <p id="status" class="status"></p>
+
+      <div id="info" class="info" hidden>
+        <div><span>Merchant</span><strong id="infoMerchant"></strong></div>
+        <div><span>Kota</span><strong id="infoCity"></strong></div>
+        <div><span>Jenis</span><strong id="infoType"></strong></div>
+        <details>
+          <summary>Lihat kode QRIS asli</summary>
+          <code id="rawPayload"></code>
+        </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2><span class="step">2</span> Masukkan nominal</h2>
+      <div class="amount-field">
+        <span>Rp</span>
+        <input type="text" id="amount" inputmode="numeric" placeholder="0" autocomplete="off">
+      </div>
+      <button id="generateBtn" class="btn primary" disabled>Buat QRIS Dinamis</button>
+    </section>
+
+    <section id="result" class="card result" hidden>
+      <h2><span class="step">3</span> QRIS siap di-scan</h2>
+      <div class="qr-wrap">
+        <div id="qrcode"></div>
+        <p id="resultAmount" class="result-amount"></p>
+        <p id="resultMerchant" class="result-merchant"></p>
+      </div>
+      <div class="actions">
+        <button id="downloadBtn" class="btn primary">Download PNG</button>
+        <button id="resetBtn" class="btn">Ganti Nominal</button>
+      </div>
+      <details>
+        <summary>Lihat kode QRIS dinamis</summary>
+        <code id="dynamicPayload"></code>
+      </details>
+    </section>
+
+    <footer>Semua proses berjalan di browser kamu, tidak ada data yang dikirim ke server.</footer>
+  </main>
+
+  <!-- Library: pembaca QR & pembuat QR -->
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script src="qr-scanner.js"></script>    <!-- 1. scan QR dari foto -->
+  <script src="qris.js"></script>          <!-- 2. ubah kode statis -> dinamis -->
+  <script src="qr-generator.js"></script>  <!-- 3. buat gambar QR -->
+  <script src="app.js"></script>           <!-- penghubung tampilan -->
+</body>
+</html>
